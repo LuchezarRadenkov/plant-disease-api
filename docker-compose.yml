@@ -1,0 +1,20 @@
+# Пускане:  docker compose up --build
+# Спиране:  Ctrl+C, после docker compose down
+services:
+  api:
+    build: .
+    image: plant-disease-api:latest
+    ports:
+      - "8000:8000"          # host:container -> http://localhost:8000
+    environment:
+      LOG_LEVEL: INFO
+      TOP_K: "3"
+      MAX_UPLOAD_MB: "5"
+    volumes:
+      # Моделът е ОТВЪН: сменяш файловете в ./models и рестартираш, без rebuild.
+      - ./models:/app/models:ro
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 2g           # предпазна граница; EfficientNetB0 + TF ползват ~0.6-1 GB

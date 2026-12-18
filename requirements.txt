@@ -1,0 +1,7 @@
+# Runtime зависимости (влизат в Docker image-а)
+fastapi==0.168.0
+uvicorn[standard]==0.57.0
+python-multipart==0.0.34   # нужен на FastAPI за качване на файлове (multipart/form-data)
+pillow==13.0.0
+numpy==2.5.5
+tensorflow-cpu==2.22.0     # CPU версия: ~3x по-малка от tensorflow с GPU, сървърът няма GPU
